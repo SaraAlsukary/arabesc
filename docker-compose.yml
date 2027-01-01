@@ -1,0 +1,82 @@
+services:
+  # 1️⃣ واجهة العملاء (إن احتجتها على دومين فرعي مثل menu.arabesc.jp)
+  arabesc_frontend:
+    container_name: arabesc_frontend
+    build: ./front
+    restart: unless-stopped
+    networks:
+      - proxy_network
+
+  # 2️⃣ واجهة لوحة التحكم (manage.arabesc.jp)
+  arabesc_dashboard:
+    container_name: arabesc_dashboard
+    build: ./dashboard
+    restart: unless-stopped
+    networks:
+      - proxy_network
+
+  # 3️⃣ خلفية المشروع Laravel API (api.arabesc.jp)
+  arabesc_backend:
+    container_name: arabesc_backend
+    build: ./back
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: https://api.arabesc.jp
+      DB_CONNECTION: mysql
+      DB_HOST: arabesc_db
+      DB_PORT: "3306"
+      DB_DATABASE: arabesc_db
+      DB_USERNAME: arabesc_user
+      DB_PASSWORD: arabesc_2424
+    depends_on:
+      arabesc_db:
+        condition: service_healthy
+    networks:
+      - default
+      - proxy_network
+
+  # 4️⃣ قاعدة البيانات
+  arabesc_db:
+    container_name: arabesc_db
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: arabesc_db
+      MYSQL_USER: arabesc_user
+      MYSQL_PASSWORD: arabesc_2424
+      MYSQL_ROOT_PASSWORD: arabesc_2424
+    volumes:
+      - arabesc_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pCHANGE_THIS_STRONG_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - default
+
+  # 5️⃣ إدارة قواعد البيانات phpMyAdmin (db.arabesc.jp)
+  arabesc_phpmyadmin:
+    container_name: arabesc_phpmyadmin
+    image: phpmyadmin/phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: arabesc_db
+      PMA_PORT: "3306"
+    depends_on:
+      arabesc_db:
+        condition: service_healthy
+    networks:
+      - default
+      - proxy_network
+
+volumes:
+  arabesc_db_data: # اسم فريد لمنع اختلاط البيانات بمشاريع أخرى
+
+networks:
+  default:
+  proxy_network:
+    external: true
+    name: global-proxy_default
