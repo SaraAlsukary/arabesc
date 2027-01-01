@@ -94,7 +94,7 @@ export function LoadingPage({
           />
 
           {/* حاوية اللوغو */}
-          <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-black/80 border border-[#C98F0F]/40 flex items-center justify-center p-3 shadow-[0_0_25px_rgba(201,143,15,0.25)]">
+          <div className="w-22 h-22 sm:w-36 sm:h-36 rounded-full bg-black/80 border border-[#C98F0F]/40 flex items-center justify-center p-3 shadow-[0_0_25px_rgba(201,143,15,0.25)]">
             <img
               src={logoSrc}
               alt={logoAlt}
