@@ -21,7 +21,7 @@ export function ChatButton({
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
+    function handleClickOutside(e: MouseEvent | TouchEvent) {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
@@ -30,9 +30,11 @@ export function ChatButton({
       if (e.key === "Escape") setOpen(false);
     }
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside, { passive: true });
     document.addEventListener("keydown", handleEscape);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
     };
   }, []);
@@ -125,7 +127,7 @@ export function ChatButton({
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-60 md:bottom-50 right-6 z-50 flex flex-col items-end gap-3"
+      className="fixed bottom-26 right-5 md:bottom-8 md:right-6 z-40 flex flex-col items-end gap-3 pointer-events-none"
     >
       {/* قائمة أيقونات السوشال ميديا */}
       <div
@@ -162,7 +164,7 @@ export function ChatButton({
         aria-label={open ? "Close chat menu" : "Open chat menu"}
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className={`group relative w-[58px] h-[58px] rounded-full bg-gradient-to-br from-[#F3C85B] via-[#C98F0F] to-[#7A5305] p-[1.5px] shadow-[0_10px_28px_rgba(0,0,0,0.7),0_0_22px_rgba(201,143,15,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD46F] transition-[transform,box-shadow] cursor-pointer ${
+        className={`pointer-events-auto group relative w-[58px] h-[58px] rounded-full bg-gradient-to-br from-[#F3C85B] via-[#C98F0F] to-[#7A5305] p-[1.5px] shadow-[0_10px_28px_rgba(0,0,0,0.7),0_0_22px_rgba(201,143,15,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD46F] transition-[transform,box-shadow] cursor-pointer ${
           open ? "ring-2 ring-[#FAD46F]/60 shadow-[0_0_28px_rgba(250,212,111,0.55)]" : ""
         }`}
       >
