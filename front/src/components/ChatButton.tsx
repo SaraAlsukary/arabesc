@@ -125,7 +125,7 @@ export function ChatButton({
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-70 md:bottom-50 right-6 z-50 flex flex-col items-end gap-3"
+      className="fixed bottom-60 md:bottom-50 right-6 z-50 flex flex-col items-end gap-3"
     >
       {/* قائمة أيقونات السوشال ميديا */}
       <div
