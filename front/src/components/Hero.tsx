@@ -190,7 +190,7 @@ export function Hero({
                     <img
                         src={logoSrc}
                         alt={logoAlt}
-                        className="h-20 sm:h-24 md:h-36 w-auto object-contain transition-transform duration-300 drop-shadow-[0_0_16px_rgba(250,212,111,0.35)] group-hover:scale-[1.03]"
+                        className="h-30 sm:h-24 md:h-36 w-auto object-contain transition-transform duration-300 drop-shadow-[0_0_16px_rgba(250,212,111,0.35)] group-hover:scale-[1.03]"
                     />
                 </NavLink>
 
