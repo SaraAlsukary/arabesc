@@ -120,7 +120,7 @@ export function Footer({
           <img
             src={logoSrc}
             alt={logoAlt}
-            className="h-60 sm:h-60 w-auto object-contain drop-shadow-[0_0_14px_rgba(250,212,111,0.3)]"
+            className="h-30 sm:h-60 w-auto object-contain drop-shadow-[0_0_14px_rgba(250,212,111,0.3)]"
           />
         </div>
 
