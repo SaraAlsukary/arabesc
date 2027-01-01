@@ -10,12 +10,12 @@ interface ChatButtonProps {
 }
 
 export function ChatButton({
-  email = "info@example.com",
-  facebookUrl = "https://facebook.com",
-  instagramUrl = "https://instagram.com",
-  phone = "+81000000000",
-  lineUrl = "https://line.me",
-  whatsappUrl = "https://wa.me/81000000000",
+  email = "contact@arabesc.jp",
+  facebookUrl = "https://www.facebook.com/share/1DqdqLroFW/?mibextid=wwXIfr",
+  instagramUrl = "https://www.instagram.com/arabesc_restaurant_cafe?igsh=dXowNXhqb3Vwc2N2&utm_source=qr",
+  phone = "070-8531",
+  lineUrl = "https://line.me/ti/p/KjvSZgHUmW",
+  whatsappUrl = "https://api.whatsapp.com/send/?phone=817085318689&text&type=phone_number&app_absent=0",
 }: ChatButtonProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -90,11 +90,7 @@ export function ChatButton({
       href: lineUrl,
       external: true,
       icon: (
-        <svg
-          viewBox="0 0 24 24"
-          className="w-6 h-6"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true">
           <path
             d="M12 3.5c-5.25 0-9.5 3.43-9.5 7.66 0 3.79 3.38 6.97 7.95 7.56.31.07.73.2.84.47.1.24.06.62.03.87l-.14.82c-.04.24-.19.95.83.52s5.53-3.26 7.55-5.58c1.4-1.53 1.94-3.1 1.94-4.6 0-4.23-4.25-7.66-9.5-7.66z"
             fill="currentColor"
@@ -106,8 +102,7 @@ export function ChatButton({
             fontSize="6.4"
             fontWeight="800"
             fontFamily="system-ui, -apple-system, sans-serif"
-            fill="#0D0B08"
-            className="group-hover:fill-[#FAD46F] transition-colors"
+            className="fill-[#0D0B08] group-hover:fill-[#FAD46F] transition-colors"
           >
             LINE
           </text>
@@ -128,10 +123,13 @@ export function ChatButton({
   ];
 
   return (
-    <div ref={containerRef} className="fixed bottom-70 md:bottom-50 right-6 z-50 flex flex-col items-end gap-3">
+    <div
+      ref={containerRef}
+      className="fixed bottom-70 md:bottom-50 right-6 z-50 flex flex-col items-end gap-3"
+    >
       {/* قائمة أيقونات السوشال ميديا */}
       <div
-        className={`flex flex-col items-end gap-2.5 transition-all duration-200 origin-bottom ${
+        className={`flex flex-col items-end gap-2.5 transition-[opacity,transform] duration-200 origin-bottom ${
           open
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-3 pointer-events-none"
@@ -139,9 +137,7 @@ export function ChatButton({
       >
         {items.map((item, idx) => (
           <div key={item.label} className="relative flex items-center group">
-            <span
-              className="pointer-events-none mr-2.5 px-2.5 py-1 rounded-md bg-[#0D0B08]/95 border border-[#C98F0F]/60 text-[#FAD46F] text-xs font-medium tracking-wide whitespace-nowrap shadow-lg opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 transition-all duration-150"
-            >
+            <span className="pointer-events-none mr-2.5 px-2.5 py-1 rounded-md bg-[#0D0B08]/95 border border-[#C98F0F]/60 text-[#FAD46F] text-xs font-medium tracking-wide whitespace-nowrap shadow-lg opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 transition-[opacity,transform] duration-150">
               {item.label}
             </span>
 
@@ -152,7 +148,7 @@ export function ChatButton({
               rel={item.external ? "noopener noreferrer" : undefined}
               onClick={() => setOpen(false)}
               style={{ transitionDelay: open ? `${(items.length - idx) * 25}ms` : "0ms" }}
-              className="w-[52px] h-[52px] rounded-2xl bg-gradient-to-b from-[#1A1611] to-[#0B0907] border border-[#C98F0F]/75 text-[#FAD46F] shadow-[0_8px_22px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(250,212,111,0.18)] flex items-center justify-center hover:border-[#FAD46F] hover:text-white hover:shadow-[0_0_18px_rgba(201,143,15,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD46F] transition-all"
+              className="w-[52px] h-[52px] rounded-2xl bg-gradient-to-b from-[#1A1611] to-[#0B0907] border border-[#C98F0F]/75 text-[#FAD46F] shadow-[0_8px_22px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(250,212,111,0.18)] flex items-center justify-center hover:border-[#FAD46F] hover:text-white hover:shadow-[0_0_18px_rgba(201,143,15,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD46F] transition-[transform,color,border-color,box-shadow]"
             >
               {item.icon}
             </a>
@@ -166,14 +162,14 @@ export function ChatButton({
         aria-label={open ? "Close chat menu" : "Open chat menu"}
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className={`group relative w-[58px] h-[58px] rounded-full bg-gradient-to-br from-[#F3C85B] via-[#C98F0F] to-[#7A5305] p-[1.5px] shadow-[0_10px_28px_rgba(0,0,0,0.7),0_0_22px_rgba(201,143,15,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD46F] transition-all cursor-pointer ${
+        className={`group relative w-[58px] h-[58px] rounded-full bg-gradient-to-br from-[#F3C85B] via-[#C98F0F] to-[#7A5305] p-[1.5px] shadow-[0_10px_28px_rgba(0,0,0,0.7),0_0_22px_rgba(201,143,15,0.45)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD46F] transition-[transform,box-shadow] cursor-pointer ${
           open ? "ring-2 ring-[#FAD46F]/60 shadow-[0_0_28px_rgba(250,212,111,0.55)]" : ""
         }`}
       >
         <span className="w-full h-full rounded-full bg-[#120F0B]/90 backdrop-blur-md flex items-center justify-center text-[#FAD46F] group-hover:bg-[#1B1610]/90 transition-colors">
           <svg
             viewBox="0 0 24 24"
-            className={`w-6 h-6 fill-current transition-all duration-200 ${
+            className={`w-6 h-6 fill-current transition-[opacity,transform] duration-200 ${
               open ? "opacity-0 scale-50 -rotate-90 absolute" : "opacity-100 scale-100 rotate-0"
             }`}
             aria-hidden="true"
@@ -183,7 +179,7 @@ export function ChatButton({
 
           <svg
             viewBox="0 0 24 24"
-            className={`w-6 h-6 stroke-current fill-none transition-all duration-200 ${
+            className={`w-6 h-6 stroke-current fill-none transition-[opacity,transform] duration-200 ${
               open ? "opacity-100 scale-100 rotate-0" : "opacity-0 scale-50 rotate-90 absolute"
             }`}
             strokeWidth="2.4"
