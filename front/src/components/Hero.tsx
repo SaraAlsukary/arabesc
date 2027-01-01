@@ -1,84 +1,426 @@
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-export function Hero() {
-  const { t, i18n } = useTranslation();
+interface HeroProps {
+    logoSrc?: string;
+    logoAlt?: string;
+}
 
-  const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    i18n.changeLanguage(e.target.value);
-  };
+const NAV_ITEMS = [
+    { key: "nav.home", to: "/", hash: "" },
+    { key: "nav.about", to: "/", hash: "#about" },
+    { key: "nav.menu", to: "/menu", hash: "" },
+    { key: "nav.contact", to: "/", hash: "#contact" },
+    { key: "nav.access", to: "/", hash: "#access" },
+];
 
-  const currentLang = i18n.resolvedLanguage || "ja";
+type LangCode = "ja" | "ar" | "en";
 
-  return (
-    <section className="relative min-h-[480px] flex flex-col justify-between bg-[#14110D] text-white">
-      {/* استبدل الرابط بصورة الأطباق من مجلد public */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center opacity-35"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=80')",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/80"
-      />
-
-      {/* شريط التنقل */}
-      <nav className="relative z-10 max-w-6xl w-full mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
-        <a href="#" className="flex flex-col leading-none">
-          <span className="font-thuluth text-gold-gradient text-2xl">أرابيسك</span>
-          <span className="font-calligraphy text-gold-gradient text-xs">Arabesc</span>
-        </a>
-
-        <ul className="flex flex-wrap items-center gap-5 md:gap-7 text-sm text-gold-gradient">
-          <li><a href="#" className="hover:opacity-80 transition">{t("nav.home")}</a></li>
-          <li><a href="#about" className="hover:opacity-80 transition">{t("nav.about")}</a></li>
-          <li><a href="#menu" className="hover:opacity-80 transition">{t("nav.menu")}</a></li>
-          <li><a href="#contact" className="hover:opacity-80 transition">{t("nav.contact")}</a></li>
-          <li><a href="#access" className="hover:opacity-80 transition">{t("nav.access")}</a></li>
-          <li>
-            <select
-              value={currentLang}
-              onChange={handleLanguageChange}
-              aria-label="Language"
-              className="bg-black/60 border border-[#C98F0F]/60 text-[#FAD46F] text-xs px-2.5 py-1.5 rounded outline-none cursor-pointer"
+function CountryFlag({ code, className = "w-6 h-4" }: { code: LangCode; className?: string }) {
+    if (code === "ja") {
+        return (
+            <svg
+                viewBox="0 0 36 24"
+                className={`${className} rounded-[2px] shadow-sm shrink-0`}
+                aria-hidden="true"
             >
-              <option value="ja">🇯🇵 日本語</option>
-              <option value="ar">🇸🇦 العربية</option>
-              <option value="en">🇺🇸 English</option>
-            </select>
-          </li>
-        </ul>
-      </nav>
+                <rect width="36" height="24" fill="#FFFFFF" />
+                <circle cx="18" cy="12" r="6.2" fill="#BC002D" />
+            </svg>
+        );
+    }
+    if (code === "ar") {
+        return (
+            <svg
+                viewBox="0 0 36 24"
+                className={`${className} rounded-[2px] shadow-sm shrink-0`}
+                aria-hidden="true"
+            >
+                <rect width="36" height="24" fill="#006C35" />
+                {/* خط رمزي نظيف للشهادة */}
+                <rect x="7" y="7.2" width="22" height="1.6" rx="0.8" fill="#FFFFFF" />
+                <rect x="10" y="10.4" width="16" height="1.4" rx="0.7" fill="#FFFFFF" />
+                {/* السيف */}
+                <path
+                    d="M8.5 16.5L25.5 15.2L25.7 16.5L8.7 17.8Z"
+                    fill="#FFFFFF"
+                />
+                <path
+                    d="M25.2 14.6L28.5 15.6L25.6 17.2Z"
+                    fill="#FFFFFF"
+                />
+                <rect x="7.3" y="15.8" width="1.6" height="3.2" rx="0.5" fill="#FFFFFF" />
+            </svg>
+        );
+    }
 
-      {/* العنوان والأزرار */}
-      <div className="relative z-10 max-w-3xl mx-auto px-6 py-16 text-center">
-        <h2 className="text-gold-gradient text-3xl sm:text-4xl md:text-5xl tracking-wider drop-shadow">
-          {t("hero.welcome")}
-        </h2>
-        <p className="text-gold-gradient text-base sm:text-lg mt-4 tracking-widest opacity-90">
-          {t("hero.subtitle")}
-        </p>
+    return (
+        <svg
+            viewBox="0 0 36 24"
+            className={`${className} rounded-[2px] shadow-sm shrink-0`}
+            aria-hidden="true"
+        >
+            <rect width="36" height="24" fill="#FFFFFF" />
+            <rect y="0" width="36" height="2.6" fill="#B22234" />
+            <rect y="5.2" width="36" height="2.6" fill="#B22234" />
+            <rect y="10.4" width="36" height="2.6" fill="#B22234" />
+            <rect y="15.6" width="36" height="2.6" fill="#B22234" />
+            <rect y="20.8" width="36" height="3.2" fill="#B22234" />
+            <rect width="15.5" height="13" fill="#3C3B6E" />
+            <circle cx="4" cy="3.5" r="0.9" fill="#FFFFFF" />
+            <circle cx="8" cy="3.5" r="0.9" fill="#FFFFFF" />
+            <circle cx="12" cy="3.5" r="0.9" fill="#FFFFFF" />
+            <circle cx="6" cy="6.5" r="0.9" fill="#FFFFFF" />
+            <circle cx="10" cy="6.5" r="0.9" fill="#FFFFFF" />
+            <circle cx="4" cy="9.5" r="0.9" fill="#FFFFFF" />
+            <circle cx="8" cy="9.5" r="0.9" fill="#FFFFFF" />
+            <circle cx="12" cy="9.5" r="0.9" fill="#FFFFFF" />
+        </svg>
+    );
+}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mt-10">
-          <button className="btn-gold-dark rounded-md py-3 px-6 text-sm text-[#FAD46F] tracking-wider cursor-pointer">
-            {t("hero.dineIn")}
-          </button>
-          <button className="btn-gold-dark rounded-md py-3 px-6 text-sm text-[#FAD46F] tracking-wider cursor-pointer">
-            {t("hero.delivery")}
-          </button>
-          <button className="btn-gold-dark rounded-md py-3 px-6 text-sm text-[#FAD46F] tracking-wider cursor-pointer">
-            {t("hero.takeout")}
-          </button>
-          <button className="btn-gold-dark rounded-md py-3 px-6 text-sm text-[#FAD46F] tracking-wider cursor-pointer">
-            {t("hero.reservation")}
-          </button>
-        </div>
-      </div>
+const LANGUAGES: { code: LangCode; label: string }[] = [
+    { code: "ja", label: "日本語" },
+    { code: "ar", label: "العربية" },
+    { code: "en", label: "English" },
+];
 
-      <div className="h-4" />
-    </section>
-  );
+export function Hero({
+    logoSrc = "/imgs/logo.png",
+    logoAlt = "Arabesc Restaurant & Cafe",
+}: HeroProps) {
+    const { t, i18n } = useTranslation();
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [langOpen, setLangOpen] = useState(false);
+    const [mobileLangOpen, setMobileLangOpen] = useState(false);
+
+    const desktopLangRef = useRef<HTMLLIElement>(null);
+    const location = useLocation();
+    const navigate = useNavigate();
+
+    const rawLang = (i18n.resolvedLanguage || i18n.language || "ja").split("-")[0];
+    const currentLang: LangCode =
+        rawLang === "ar" || rawLang === "en" ? rawLang : "ja";
+    const isArabic = currentLang === "ar";
+    const activeLanguage =
+        LANGUAGES.find((l) => l.code === currentLang) || LANGUAGES[0];
+
+    useEffect(() => {
+        function handleClickOutside(e: MouseEvent) {
+            if (
+                desktopLangRef.current &&
+                !desktopLangRef.current.contains(e.target as Node)
+            ) {
+                setLangOpen(false);
+            }
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
+    const handleLanguageChange = (lng: LangCode) => {
+        i18n.changeLanguage(lng);
+        setLangOpen(false);
+        setMobileLangOpen(false);
+        setMenuOpen(false);
+    };
+
+    const handleNavClick = (
+        e: React.MouseEvent<HTMLAnchorElement>,
+        to: string,
+        hash: string
+    ) => {
+        setMenuOpen(false);
+        setMobileLangOpen(false);
+        if (hash) {
+            e.preventDefault();
+            if (location.pathname !== to) {
+                navigate(to);
+                setTimeout(() => {
+                    document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+                }, 80);
+            } else {
+                document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    };
+
+    return (
+        <section className="relative min-h-[420px] sm:min-h-[640px] flex flex-col justify-between bg-[#14110D] text-white">
+            {/* صورة الخلفية */}
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-cover opacity-40"
+                style={{
+                    backgroundImage: "url('/imgs/main.jpg')",
+                    backgroundPosition: "top center",
+                    backgroundRepeat: "no-repeat",
+                }}
+            />
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/85"
+            />
+
+            {/* شريط التنقل: dir="ltr" لإبقاء اللوغو يساراً والزر يميناً في كل اللغات */}
+            <nav
+                dir="ltr"
+                className="relative z-30 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4"
+            >
+                <NavLink
+                    to="/"
+                    onClick={() => {
+                        setMenuOpen(false);
+                        setLangOpen(false);
+                    }}
+                    className="inline-flex items-center shrink-0"
+                >
+                    <img
+                        src={logoSrc}
+                        alt={logoAlt}
+                        className="h-20 sm:h-24 md:h-40 w-auto object-contain drop-shadow-[0_0_14px_rgba(250,212,111,0.35)]"
+                    />
+                </NavLink>
+
+                {/* روابط سطح المكتب + قائمة اللغة المخصصة */}
+                <ul
+                    dir="ltr"
+                    className="hidden lg:flex items-center gap-6 xl:gap-8 text-[24px] leading-none font-medium"
+                >
+                    {NAV_ITEMS.map((item) => {
+                        const target = item.hash ? `${item.to}${item.hash}` : item.to;
+                        return (
+                            <li key={item.key}>
+                                <NavLink
+                                    to={target}
+                                    end={item.to === "/" && !item.hash}
+                                    onClick={(e) => handleNavClick(e, item.to, item.hash)}
+                                    className={({ isActive }) =>
+                                        `text-gold-gradient transition hover:opacity-80 ${isActive && !item.hash
+                                            ? "underline decoration-[#FAD46F]/70 underline-offset-8"
+                                            : ""
+                                        }`
+                                    }
+                                >
+                                    {t(item.key)}
+                                </NavLink>
+                            </li>
+                        );
+                    })}
+
+                    {/* قائمة اللغة للابتوب */}
+                    <li ref={desktopLangRef} className="relative" dir="ltr">
+                        <button
+                            type="button"
+                            onClick={() => setLangOpen((prev) => !prev)}
+                            aria-expanded={langOpen}
+                            aria-label="Select Language"
+                            className="flex items-center gap-2.5 bg-black/80 hover:bg-black border border-[#C98F0F]/80 text-[#FAD46F] text-sm font-sans px-3.5 py-2 rounded-md shadow-[0_0_12px_rgba(201,143,15,0.2)] transition cursor-pointer"
+                        >
+                            <CountryFlag code={activeLanguage.code} className="w-5 h-3.5" />
+                            <span className="tracking-wide">{activeLanguage.label}</span>
+                            <svg
+                                viewBox="0 0 20 20"
+                                fill="currentColor"
+                                className={`w-4 h-4 text-[#FAD46F] transition-transform duration-200 ${langOpen ? "rotate-180" : ""
+                                    }`}
+                            >
+                                <path
+                                    fillRule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                                    clipRule="evenodd"
+                                />
+                            </svg>
+                        </button>
+
+                        <div
+                            className={`absolute right-0 mt-2 w-44 rounded-lg bg-[#0D0B08]/95 backdrop-blur-md border border-[#C98F0F]/70 shadow-[0_10px_30px_rgba(0,0,0,0.65)] overflow-hidden py-1 z-50 origin-top-right transition-all duration-200 ${langOpen
+                                ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                                : "opacity-0 scale-95 -translate-y-1.5 pointer-events-none"
+                                }`}
+                        >
+                            {LANGUAGES.map((lang) => {
+                                const selected = lang.code === currentLang;
+                                return (
+                                    <button
+                                        key={lang.code}
+                                        type="button"
+                                        onClick={() => handleLanguageChange(lang.code)}
+                                        className={`w-full flex items-center justify-between px-4 py-2.5 text-sm font-sans transition cursor-pointer ${selected
+                                            ? "bg-[#C98F0F]/20 text-[#FAD46F] font-semibold"
+                                            : "text-gray-200 hover:bg-[#C98F0F]/10 hover:text-[#FAD46F]"
+                                            }`}
+                                    >
+                                        <span className="flex items-center gap-2.5">
+                                            <CountryFlag code={lang.code} className="w-5 h-3.5" />
+                                            <span>{lang.label}</span>
+                                        </span>
+                                        {selected && <span className="text-[#FAD46F] text-xs">✓</span>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </li>
+                </ul>
+
+                {/* زر الهامبرغر للجوال */}
+                <button
+                    type="button"
+                    onClick={() => {
+                        setMenuOpen((prev) => {
+                            const next = !prev;
+                            if (!next) setMobileLangOpen(false);
+                            return next;
+                        });
+                    }}
+                    aria-expanded={menuOpen}
+                    aria-label="Toggle navigation menu"
+                    className="lg:hidden bg-gold-gradient w-12 h-11 rounded-[4px] flex flex-col items-center justify-center gap-1.5 shadow-[0_0_14px_rgba(201,143,15,0.45)] cursor-pointer shrink-0"
+                >
+                    <span
+                        className={`w-6 h-[2.5px] bg-white rounded-full transition-transform duration-200 ${menuOpen ? "translate-y-[8px] rotate-45" : ""
+                            }`}
+                    />
+                    <span
+                        className={`w-6 h-[2.5px] bg-white rounded-full transition-opacity duration-200 ${menuOpen ? "opacity-0" : ""
+                            }`}
+                    />
+                    <span
+                        className={`w-6 h-[2.5px] bg-white rounded-full transition-transform duration-200 ${menuOpen ? "-translate-y-[8px] -rotate-45" : ""
+                            }`}
+                    />
+                </button>
+            </nav>
+
+            {/* قائمة الجوال المنسدلة مع أنيميشن فتح وإغلاق سلس */}
+            <div
+                dir={isArabic ? "rtl" : "ltr"}
+                className={`lg:hidden relative z-30 w-full grid transition-[grid-template-rows,opacity] duration-300 ease-out ${menuOpen
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                    }`}
+            >
+                <div className="overflow-hidden bg-white text-[#2C2A26] border-t border-b border-[#C98F0F]/50 shadow-xl">
+                    <ul className="flex flex-col divide-y divide-gray-200 text-[24px] leading-snug">
+                        {NAV_ITEMS.map((item, idx) => {
+                            const target = item.hash ? `${item.to}${item.hash}` : item.to;
+                            return (
+                                <li
+                                    key={item.key}
+                                    className={`transition-all duration-300 ${menuOpen
+                                        ? "translate-y-0 opacity-100"
+                                        : "-translate-y-2 opacity-0"
+                                        }`}
+                                    style={{ transitionDelay: menuOpen ? `${idx * 45}ms` : "0ms" }}
+                                >
+                                    <NavLink
+                                        to={target}
+                                        end={item.to === "/" && !item.hash}
+                                        onClick={(e) => handleNavClick(e, item.to, item.hash)}
+                                        className="block py-4 px-6 text-center text-gold-gradient font-medium hover:bg-cream transition"
+                                    >
+                                        {t(item.key)}
+                                    </NavLink>
+                                </li>
+                            );
+                        })}
+                    </ul>
+
+                    {/* قائمة اللغة الأنيقة للجوال مع أنيميشن */}
+                    <div className="border-t border-gray-200 bg-cream/60">
+                        <button
+                            type="button"
+                            onClick={() => setMobileLangOpen((prev) => !prev)}
+                            aria-expanded={mobileLangOpen}
+                            className="w-full py-4 px-6 flex items-center justify-center gap-3 text-lg sm:text-xl font-medium cursor-pointer"
+                        >
+                            <CountryFlag code={activeLanguage.code} className="w-7 h-5" />
+                            <span className="text-gold-gradient">{activeLanguage.label}</span>
+                            <svg
+                                viewBox="0 0 20 20"
+                                fill="currentColor"
+                                className={`w-5 h-5 text-[#C98F0F] transition-transform duration-200 ${mobileLangOpen ? "rotate-180" : ""
+                                    }`}
+                            >
+                                <path
+                                    fillRule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                                    clipRule="evenodd"
+                                />
+                            </svg>
+                        </button>
+
+                        <div
+                            className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${mobileLangOpen
+                                ? "grid-rows-[1fr] opacity-100"
+                                : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                                }`}
+                        >
+                            <div className="overflow-hidden px-6 pb-4 flex flex-col gap-2">
+                                {LANGUAGES.map((lang) => {
+                                    const selected = lang.code === currentLang;
+                                    return (
+                                        <button
+                                            key={lang.code}
+                                            type="button"
+                                            onClick={() => handleLanguageChange(lang.code)}
+                                            className={`w-full flex items-center justify-between px-4 py-2.5 rounded-lg border text-base transition cursor-pointer ${selected
+                                                ? "border-[#C98F0F] bg-[#FAD46F]/15 text-[#8A6208] font-semibold"
+                                                : "border-gray-200 bg-white text-[#2C2A26] hover:border-[#C98F0F]/50"
+                                                }`}
+                                        >
+                                            <span className="flex items-center gap-3">
+                                                <CountryFlag code={lang.code} className="w-6 h-4" />
+                                                <span>{lang.label}</span>
+                                            </span>
+                                            {selected && <span className="text-[#C98F0F]">✓</span>}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* العنوان والأزرار */}
+            <div className="relative z-10 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16 text-center">
+                <h2
+                    className={`text-gold-gradient text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.45] py-2 overflow-visible drop-shadow ${isArabic ? "tracking-normal" : "tracking-wider"
+                        }`}
+                >
+                    {t("hero.welcome")}
+                </h2>
+                <p
+                    className={`text-gold-gradient text-lg sm:text-xl md:text-2xl mt-2 sm:mt-4 leading-[1.5] opacity-95 ${isArabic ? "tracking-normal" : "tracking-widest"
+                        }`}
+                >
+                    {t("hero.subtitle")}
+                </p>
+
+                <div className="grid grid-cols-2 gap-3.5 sm:gap-5 max-w-xl mx-auto mt-8 sm:mt-10">
+                    {[
+                        { key: "hero.dineIn", path: "/order/dine-in" },
+                        { key: "hero.delivery", path: "/order/delivery" },
+                        { key: "hero.takeout", path: "/order/takeout" },
+                        { key: "hero.reservation", path: "/reservation" },
+                    ].map((btn) => (
+                        <button
+                            key={btn.key}
+                            type="button"
+                            onClick={() => navigate(btn.path)}
+                            className="hero-btn-frame cursor-pointer"
+                        >
+                            <span className="hero-btn-inner py-3.5 sm:py-4 px-3 sm:px-6 text-lg sm:text-2xl font-medium text-[#FAD46F] leading-snug">
+                                {t(btn.key)}
+                            </span>
+                        </button>
+                    ))}
+                </div>
+            </div>
+
+            <div className="h-4" />
+        </section>
+    );
 }

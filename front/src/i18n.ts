@@ -3,6 +3,8 @@ import { initReactI18next } from "react-i18next";
 import HttpBackend from "i18next-http-backend";
 import LanguageDetector from "i18next-browser-languagedetector";
 
+const baseUrl = import.meta.env.BASE_URL || "/";
+
 i18n
   .use(HttpBackend)
   .use(LanguageDetector)
@@ -10,16 +12,20 @@ i18n
   .init({
     fallbackLng: "ja",
     supportedLngs: ["ar", "en", "ja"],
-    load: "languageOnly", // يحوّل ar-SY -> ar و en-US -> en
+    load: "languageOnly",
     nonExplicitSupportedLngs: true,
+    ns: ["translation"],
+    defaultNS: "translation",
     detection: {
-      // لغة الجهاز/المتصفح أولاً، ثم حفظ الاختيار اليدوي في localStorage
       order: ["navigator", "htmlTag", "localStorage"],
       caches: ["localStorage"],
       lookupLocalStorage: "i18nextLng",
     },
     backend: {
-      loadPath: "/locales/{{lng}}/translation.json",
+      loadPath: `${baseUrl}locales/{{lng}}/translation.json`,
+    },
+    react: {
+      useSuspense: true,
     },
     interpolation: {
       escapeValue: false,
