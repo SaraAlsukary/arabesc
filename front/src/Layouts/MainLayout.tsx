@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { Footer } from "../components/Footer";
-import { ChatButton } from "../components/ChatButton";
+// import { ChatButton } from "../components/ChatButton";
 import { Banner } from "../components/Banner";
 
 export function Layout() {
@@ -11,7 +11,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <ChatButton />
+      {/* <ChatButton /> */}
     </div>
   );
 }
