@@ -153,10 +153,10 @@ export function Footer({
         </div>
 
         {/* العنوان ومعلومات الاتصال */}
-        <div className="rounded-2xl bg-[#120F0B]/85 border border-[#C98F0F]/30 px-5 py-4 text-xs sm:text-sm leading-7 text-gray-200 md:justify-self-end md:text-start shadow-[inset_0_1px_0_rgba(250,212,111,0.08)]">
+        <div className="rounded-2xl bg-[#120F0B]/85 border border-[#C98F0F]/30 px-6 py-5 text-sm sm:text-base leading-8 text-gray-200 md:justify-self-end md:text-start shadow-[inset_0_1px_0_rgba(250,212,111,0.08)]">
           <p className="text-[#FAD46F]/95 font-medium">{t("footer.address1")}</p>
           <p className="text-gray-300">{t("footer.address2")}</p>
-          <div className="mt-2 pt-2 border-t border-[#C98F0F]/20 flex flex-col gap-0.5" dir="ltr">
+          <div className="mt-3 pt-3 border-t border-[#C98F0F]/20 flex flex-col gap-1" dir="ltr">
             <a href="tel:07085318689" className="hover:text-[#FAD46F] transition-colors">
               Tel: 070-8531-8689
             </a>
@@ -169,13 +169,17 @@ export function Footer({
 
       {/* شريط الحقوق */}
       <div
-        className="border-t border-[#C98F0F]/45 bg-black/70 py-4 px-4 text-center text-[11px] sm:text-xs text-gray-300 tracking-wide"
+        className="border-t border-[#C98F0F]/45 bg-black/70 py-4 px-2 text-center text-[10px] sm:text-xs text-gray-300 tracking-tight sm:tracking-wide whitespace-nowrap overflow-hidden"
         dir="ltr"
       >
         著作権 © {currentYear}{" "}
-        <span className="font-calligraphy text-gold-gradient text-sm mx-0.5">ARABESC</span>{" "}
-        <span className="text-[#C98F0F]/60 mx-1.5">|</span> 提供{" "}
-        <span className="font-calligraphy text-[#FAD46F] text-sm mx-0.5">SAWA GROUP</span>
+        <span className="font-calligraphy text-gold-gradient text-xs sm:text-sm mx-0.5">
+          ARABESC
+        </span>{" "}
+        <span className="text-[#C98F0F]/60 mx-1 sm:mx-1.5">|</span> 提供{" "}
+        <span className="font-calligraphy text-[#FAD46F] text-xs sm:text-sm mx-0.5">
+          SAWA GROUP
+        </span>
       </div>
     </footer>
   );
