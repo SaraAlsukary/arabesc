@@ -1,0 +1,72 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "menu": "Menu",
+    "contact": "Contact",
+    "access": "Access"
+  },
+  "hero": {
+    "welcome": "Welcome to Arabesc",
+    "subtitle": "Authentic Arabic Cuisine",
+    "dineIn": "Dine In",
+    "delivery": "Delivery",
+    "takeout": "Takeout",
+    "reservation": "Reservation"
+  },
+  "notice": {
+    "p1": "Thank you very much for your continued patronage of Arabesc Restaurant & Cafe (Nishi-Hachioji Branch).",
+    "p2": "Due to a staff shortage, we are temporarily closed until further notice. We sincerely apologize for any inconvenience to our valued guests. We will prepare to reopen as soon as the necessary staff are secured and will announce the reopening date once decided.",
+    "p3": "We look forward to welcoming you all back again.",
+    "p4": "Thank you for your patience until we reopen.",
+    "date": "November 23, 2026",
+    "store": "Arabesc Restaurant & Cafe (Nishi-Hachioji Branch)",
+    "footer": "Please check our official website or Instagram for the latest updates and reopening announcements."
+  },
+  "reviews": [
+    {
+      "id": 1,
+      "author": "Nishi-Hachioji Gourmet",
+      "handle": "@food_lover",
+      "date": "2026/08/12",
+      "text": "Tried the newly added Mixed Grill Plate at Arabesc Restaurant & Cafe. A generous, authentic feast.",
+      "source": "X (Twitter)"
+    },
+    {
+      "id": 2,
+      "author": "Sukoyaka Muimui",
+      "handle": "@su_muimui",
+      "date": "2026/07/04",
+      "text": "Everything was delicious. A cozy Syrian spot near Nishi-Hachioji Station with kibbeh, hummus, mutabbal, and fluffy bread.",
+      "source": "tabelog.com"
+    },
+    {
+      "id": 3,
+      "author": "Middle East Food Fan",
+      "handle": "@arab_food_jp",
+      "date": "2026/06/18",
+      "text": "Delicious and authentic! Carefully prepared dishes with refined flavors. Definitely coming back.",
+      "source": "Google Reviews"
+    }
+  ],
+  "about": {
+    "title1": "Arabesc Restaurant & Cafe - Authentic Halal Arabic Cuisine in Hachioji",
+    "p1": "Arabesc Restaurant & Cafe is a halal restaurant in Hachioji, Tokyo serving authentic Arabic and Middle Eastern cuisine. Focusing on Syrian dishes, we offer traditional favorites such as shawarma, kebab, falafel, and hummus prepared with authentic recipes.",
+    "p2": "We carefully select spices and fresh ingredients so you can enjoy the true taste of the Middle East right here in Japan.",
+    "title2": "Authentic Arabic Food in Hachioji",
+    "p3": "We offer a rich variety of signature Arabic dishes centered around Syrian culinary traditions."
+  },
+  "hours": {
+    "title": "Opening Hours",
+    "days": "Mon · Tue · Thu · Sat · Sun",
+    "friday": "Friday",
+    "lastOrder": "Last Order",
+    "closed": "Closed",
+    "wednesday": "Wednesday"
+  },
+  "footer": {
+    "contact": "Contact Us",
+    "address1": "〒 193-0835 2-3-8 Sennincho, Hachioji, Tokyo",
+    "address2": "Isoma Building 1F-C"
+  }
+}
