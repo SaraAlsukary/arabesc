@@ -208,10 +208,9 @@ export function Hero({
                                     end={item.to === "/" && !item.hash}
                                     onClick={(e) => handleNavClick(e, item.to, item.hash)}
                                     className={({ isActive }) =>
-                                        `relative whitespace-nowrap text-gold-gradient transition hover:opacity-90 after:content-[''] after:absolute after:left-0 after:-bottom-2.5 after:h-[1.5px] after:bg-gradient-to-r after:from-transparent after:via-[#FAD46F] after:to-transparent after:transition-all after:duration-300 ${
-                                            isActive && !item.hash
-                                                ? "after:w-full"
-                                                : "after:w-0 hover:after:w-full"
+                                        `relative whitespace-nowrap text-gold-gradient transition hover:opacity-90 after:content-[''] after:absolute after:left-0 after:-bottom-2.5 after:h-[1.5px] after:bg-gradient-to-r after:from-transparent after:via-[#FAD46F] after:to-transparent after:transition-all after:duration-300 ${isActive && !item.hash
+                                            ? "after:w-full"
+                                            : "after:w-0 hover:after:w-full"
                                         }`
                                     }
                                 >
@@ -237,9 +236,8 @@ export function Hero({
                             <svg
                                 viewBox="0 0 20 20"
                                 fill="currentColor"
-                                className={`w-4 h-4 text-[#FAD46F] transition-transform duration-200 ${
-                                    langOpen ? "rotate-180" : ""
-                                }`}
+                                className={`w-4 h-4 text-[#FAD46F] transition-transform duration-200 ${langOpen ? "rotate-180" : ""
+                                    }`}
                             >
                                 <path
                                     fillRule="evenodd"
@@ -250,11 +248,10 @@ export function Hero({
                         </button>
 
                         <div
-                            className={`absolute right-0 mt-2 w-44 rounded-xl bg-[#0D0B08]/96 backdrop-blur-md border border-[#C98F0F]/75 shadow-[0_14px_34px_rgba(0,0,0,0.75)] overflow-hidden py-1 z-50 origin-top-right transition-[opacity,transform] duration-200 ${
-                                langOpen
-                                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                                    : "opacity-0 scale-95 -translate-y-1.5 pointer-events-none"
-                            }`}
+                            className={`absolute right-0 mt-2 w-44 rounded-xl bg-[#0D0B08]/96 backdrop-blur-md border border-[#C98F0F]/75 shadow-[0_14px_34px_rgba(0,0,0,0.75)] overflow-hidden py-1 z-50 origin-top-right transition-[opacity,transform] duration-200 ${langOpen
+                                ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                                : "opacity-0 scale-95 -translate-y-1.5 pointer-events-none"
+                                }`}
                         >
                             {LANGUAGES.map((lang) => {
                                 const selected = lang.code === currentLang;
@@ -263,11 +260,10 @@ export function Hero({
                                         key={lang.code}
                                         type="button"
                                         onClick={() => handleLanguageChange(lang.code)}
-                                        className={`w-full flex items-center justify-between px-4 py-2.5 text-sm font-sans transition cursor-pointer ${
-                                            selected
-                                                ? "bg-[#C98F0F]/20 text-[#FAD46F] font-semibold"
-                                                : "text-gray-200 hover:bg-[#C98F0F]/10 hover:text-[#FAD46F]"
-                                        }`}
+                                        className={`w-full flex items-center justify-between px-4 py-2.5 text-sm font-sans transition cursor-pointer ${selected
+                                            ? "bg-[#C98F0F]/20 text-[#FAD46F] font-semibold"
+                                            : "text-gray-200 hover:bg-[#C98F0F]/10 hover:text-[#FAD46F]"
+                                            }`}
                                     >
                                         <span className="flex items-center gap-2.5">
                                             <CountryFlag code={lang.code} className="w-5 h-3.5" />
@@ -293,48 +289,41 @@ export function Hero({
                     }}
                     aria-expanded={menuOpen}
                     aria-label="Toggle navigation menu"
-                    className="lg:hidden bg-gold-gradient w-12 h-11 rounded-md flex flex-col items-center justify-center gap-1.5 shadow-[0_0_16px_rgba(201,143,15,0.45)] cursor-pointer shrink-0"
+                    className="relative z-50 lg:hidden bg-gold-gradient w-12 h-11 rounded-md flex flex-col items-center justify-center gap-1.5 shadow-[0_0_16px_rgba(201,143,15,0.45)] cursor-pointer shrink-0"
                 >
                     <span
-                        className={`w-6 h-[2.5px] bg-white rounded-full transition-transform duration-200 ${
-                            menuOpen ? "translate-y-[8px] rotate-45" : ""
-                        }`}
+                        className={`w-6 h-[2.5px] bg-white rounded-full transition-transform duration-200 ${menuOpen ? "translate-y-[8px] rotate-45" : ""
+                            }`}
                     />
                     <span
-                        className={`w-6 h-[2.5px] bg-white rounded-full transition-opacity duration-200 ${
-                            menuOpen ? "opacity-0" : ""
-                        }`}
+                        className={`w-6 h-[2.5px] bg-white rounded-full transition-opacity duration-200 ${menuOpen ? "opacity-0" : ""
+                            }`}
                     />
                     <span
-                        className={`w-6 h-[2.5px] bg-white rounded-full transition-transform duration-200 ${
-                            menuOpen ? "-translate-y-[8px] -rotate-45" : ""
-                        }`}
+                        className={`w-6 h-[2.5px] bg-white rounded-full transition-transform duration-200 ${menuOpen ? "-translate-y-[8px] -rotate-45" : ""
+                            }`}
                     />
                 </button>
             </nav>
 
-            {/* قائمة الجوال المنسدلة */}
+            {/* قائمة الجوال المنسدلة مع أنيميشن ناعم */}
             <div
                 dir={isArabic ? "rtl" : "ltr"}
-                className={`lg:hidden relative z-30 w-full grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                    menuOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0 pointer-events-none"
-                }`}
+                className={`lg:hidden relative z-40 w-full overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${menuOpen ? "max-h-[640px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
+                    }`}
             >
-                <div className="overflow-hidden bg-[#120F0B]/98 backdrop-blur-md text-[#FAD46F] border-t border-b border-[#C98F0F]/50 shadow-2xl">
+                <div className="bg-[#120F0B]/98 backdrop-blur-md text-[#FAD46F] border-t border-b border-[#C98F0F]/50 shadow-2xl">
                     <ul className="flex flex-col divide-y divide-[#C98F0F]/15 text-[22px] leading-snug">
                         {NAV_ITEMS.map((item, idx) => {
                             const target = item.hash ? `${item.to}${item.hash}` : item.to;
                             return (
                                 <li
                                     key={item.key}
-                                    className={`transition-[opacity,transform] duration-300 ${
-                                        menuOpen
-                                            ? "translate-y-0 opacity-100"
-                                            : "-translate-y-2 opacity-0"
-                                    }`}
-                                    style={{ transitionDelay: menuOpen ? `${idx * 45}ms` : "0ms" }}
+                                    className={`transition-[transform,opacity] duration-300 ease-out ${menuOpen
+                                        ? "translate-y-0 opacity-100"
+                                        : "-translate-y-2 opacity-0"
+                                        }`}
+                                    style={{ transitionDelay: menuOpen ? `${idx * 40}ms` : "0ms" }}
                                 >
                                     <NavLink
                                         to={target}
@@ -362,9 +351,8 @@ export function Hero({
                             <svg
                                 viewBox="0 0 20 20"
                                 fill="currentColor"
-                                className={`w-5 h-5 text-[#C98F0F] transition-transform duration-200 ${
-                                    mobileLangOpen ? "rotate-180" : ""
-                                }`}
+                                className={`w-5 h-5 text-[#C98F0F] transition-transform duration-200 ${mobileLangOpen ? "rotate-180" : ""
+                                    }`}
                             >
                                 <path
                                     fillRule="evenodd"
@@ -375,13 +363,12 @@ export function Hero({
                         </button>
 
                         <div
-                            className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
-                                mobileLangOpen
-                                    ? "grid-rows-[1fr] opacity-100"
-                                    : "grid-rows-[0fr] opacity-0 pointer-events-none"
-                            }`}
+                            className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${mobileLangOpen
+                                ? "max-h-60 opacity-100"
+                                : "max-h-0 opacity-0 pointer-events-none"
+                                }`}
                         >
-                            <div className="overflow-hidden px-6 pb-4 flex flex-col gap-2">
+                            <div className="px-6 pb-4 flex flex-col gap-2">
                                 {LANGUAGES.map((lang) => {
                                     const selected = lang.code === currentLang;
                                     return (
@@ -389,11 +376,10 @@ export function Hero({
                                             key={lang.code}
                                             type="button"
                                             onClick={() => handleLanguageChange(lang.code)}
-                                            className={`w-full flex items-center justify-between px-4 py-2.5 rounded-lg border text-base transition cursor-pointer ${
-                                                selected
-                                                    ? "border-[#FAD46F] bg-[#C98F0F]/20 text-[#FAD46F] font-semibold"
-                                                    : "border-[#C98F0F]/25 bg-[#0D0B08]/70 text-gray-200 hover:border-[#C98F0F]/60"
-                                            }`}
+                                            className={`w-full flex items-center justify-between px-4 py-2.5 rounded-lg border text-base transition cursor-pointer ${selected
+                                                ? "border-[#FAD46F] bg-[#C98F0F]/20 text-[#FAD46F] font-semibold"
+                                                : "border-[#C98F0F]/25 bg-[#0D0B08]/70 text-gray-200 hover:border-[#C98F0F]/60"
+                                                }`}
                                         >
                                             <span className="flex items-center gap-3">
                                                 <CountryFlag code={lang.code} className="w-6 h-4" />
@@ -409,36 +395,41 @@ export function Hero({
                 </div>
             </div>
 
-            {/* العنوان والأزرار */}
+
             <div className="relative z-10 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16 text-center">
-                <div className="flex items-center justify-center gap-3 mb-4 opacity-85" aria-hidden="true">
+                <div
+                    className="flex items-center justify-center gap-3 mb-4 opacity-85 animate-hero-fade-up"
+                    style={{ animationDelay: "60ms" }}
+                    aria-hidden="true"
+                >
                     <span className="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent to-[#C98F0F]" />
                     <span className="w-2 h-2 rotate-45 border border-[#FAD46F]" />
                     <span className="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent to-[#C98F0F]" />
                 </div>
 
                 <h2
-                    className={`text-gold-gradient text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.4] py-1.5 overflow-visible drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)] ${
-                        isArabic ? "tracking-normal" : "tracking-wider"
-                    }`}
+                    style={{ animationDelay: "140ms" }}
+                    className={`animate-hero-fade-up text-gold-gradient text-3xl sm:text-5xl md:text-6xl font-bold leading-[1.4] py-1.5 overflow-visible drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)] ${isArabic ? "tracking-normal" : "tracking-wider"
+                        }`}
                 >
                     {t("hero.welcome")}
                 </h2>
                 <p
-                    className={`text-gold-gradient text-base sm:text-xl md:text-2xl mt-2.5 sm:mt-4 leading-[1.55] opacity-95 max-w-2xl mx-auto ${
-                        isArabic ? "tracking-normal" : "tracking-widest"
-                    }`}
+                    style={{ animationDelay: "240ms" }}
+                    className={`animate-hero-fade-up text-gold-gradient text-base sm:text-xl md:text-2xl mt-2.5 sm:mt-4 leading-[1.55] opacity-95 max-w-2xl mx-auto ${isArabic ? "tracking-normal" : "tracking-widest"
+                        }`}
                 >
                     {t("hero.subtitle")}
                 </p>
 
                 <div className="grid grid-cols-2 gap-3.5 sm:gap-5 max-w-xl mx-auto mt-8 sm:mt-11">
-                    {ACTION_BUTTONS.map((btn) => (
+                    {ACTION_BUTTONS.map((btn, idx) => (
                         <button
                             key={btn.key}
                             type="button"
                             onClick={() => navigate(btn.path)}
-                            className="hero-btn-frame cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+                            style={{ animationDelay: `${340 + idx * 75}ms` }}
+                            className="animate-hero-fade-up hero-btn-frame cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
                         >
                             <span className="hero-btn-inner py-3.5 sm:py-4 px-3 sm:px-6 text-base sm:text-2xl font-medium text-[#FAD46F] leading-snug flex items-center justify-center">
                                 {t(btn.key)}
@@ -447,7 +438,6 @@ export function Hero({
                     ))}
                 </div>
             </div>
-
             {/* خط سفلي ذهبي خفيف */}
             <div
                 aria-hidden="true"
