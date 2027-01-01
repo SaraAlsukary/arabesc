@@ -151,17 +151,21 @@ export function AboutSection() {
                   <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#C98F0F]" />
                 </div>
               </div>
-
               <div
-                className={`space-y-4 text-sm sm:text-base leading-8 sm:leading-9 text-start ${sec.dark ? "text-[#EFE9DC]" : "text-[#3A362E]"
+                className={`space-y-4 text-base sm:text-lg leading-8 sm:leading-9 text-start ${sec.dark ? "text-[#EFE9DC]" : "text-[#3A362E]"
                   }`}
               >
                 {sec.paragraphKeys.map((key, idx) => {
                   const fallbackText = sec.fallback.paragraphs[idx] ?? "";
                   const value = t(key, { defaultValue: fallbackText });
-                  return <p key={key}>{value}</p>;
+                  return (
+                    <p key={key} className="indent-6 sm:indent-8">
+                      {value}
+                    </p>
+                  );
                 })}
               </div>
+
             </article>
           );
         })}

@@ -306,13 +306,16 @@ export function Hero({
                 </button>
             </nav>
 
-            {/* قائمة الجوال المنسدلة مع أنيميشن ناعم */}
+            {/* قائمة الجوال المنسدلة */}
             <div
                 dir={isArabic ? "rtl" : "ltr"}
-                className={`lg:hidden relative z-40 w-full overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${menuOpen ? "max-h-[640px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
+                aria-hidden={!menuOpen}
+                className={`lg:hidden relative z-50 w-full grid transition-[grid-template-rows,opacity] duration-300 ease-out ${menuOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0 pointer-events-none"
                     }`}
             >
-                <div className="bg-[#120F0B]/98 backdrop-blur-md text-[#FAD46F] border-t border-b border-[#C98F0F]/50 shadow-2xl">
+                <div className="min-h-0 overflow-hidden bg-[#120F0B]/98 backdrop-blur-md text-[#FAD46F] border-t border-b border-[#C98F0F]/50 shadow-2xl">
                     <ul className="flex flex-col divide-y divide-[#C98F0F]/15 text-[22px] leading-snug">
                         {NAV_ITEMS.map((item, idx) => {
                             const target = item.hash ? `${item.to}${item.hash}` : item.to;
@@ -320,8 +323,8 @@ export function Hero({
                                 <li
                                     key={item.key}
                                     className={`transition-[transform,opacity] duration-300 ease-out ${menuOpen
-                                        ? "translate-y-0 opacity-100"
-                                        : "-translate-y-2 opacity-0"
+                                            ? "translate-y-0 opacity-100"
+                                            : "-translate-y-2 opacity-0"
                                         }`}
                                     style={{ transitionDelay: menuOpen ? `${idx * 40}ms` : "0ms" }}
                                 >
@@ -363,12 +366,12 @@ export function Hero({
                         </button>
 
                         <div
-                            className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${mobileLangOpen
-                                ? "max-h-60 opacity-100"
-                                : "max-h-0 opacity-0 pointer-events-none"
+                            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${mobileLangOpen
+                                    ? "grid-rows-[1fr] opacity-100"
+                                    : "grid-rows-[0fr] opacity-0 pointer-events-none"
                                 }`}
                         >
-                            <div className="px-6 pb-4 flex flex-col gap-2">
+                            <div className="min-h-0 overflow-hidden px-6 pb-4 flex flex-col gap-2">
                                 {LANGUAGES.map((lang) => {
                                     const selected = lang.code === currentLang;
                                     return (
@@ -377,8 +380,8 @@ export function Hero({
                                             type="button"
                                             onClick={() => handleLanguageChange(lang.code)}
                                             className={`w-full flex items-center justify-between px-4 py-2.5 rounded-lg border text-base transition cursor-pointer ${selected
-                                                ? "border-[#FAD46F] bg-[#C98F0F]/20 text-[#FAD46F] font-semibold"
-                                                : "border-[#C98F0F]/25 bg-[#0D0B08]/70 text-gray-200 hover:border-[#C98F0F]/60"
+                                                    ? "border-[#FAD46F] bg-[#C98F0F]/20 text-[#FAD46F] font-semibold"
+                                                    : "border-[#C98F0F]/25 bg-[#0D0B08]/70 text-gray-200 hover:border-[#C98F0F]/60"
                                                 }`}
                                         >
                                             <span className="flex items-center gap-3">
